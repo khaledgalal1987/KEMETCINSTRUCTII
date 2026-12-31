@@ -13,9 +13,12 @@ body{font-family:Segoe UI,Arial,sans-serif;color:var(--text);line-height:1.6;bac
 header{position:sticky;top:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:10}
 nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;flex-wrap:wrap}
 nav img{height:90px;mix-blend-mode:multiply;background:transparent;filter:contrast(1.5) brightness(1.08)}
-nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap;align-items:center}
 nav a{text-decoration:none;color:var(--navy);font-weight:600}
 nav a:hover{color:var(--gold)}
+.lang{display:flex;gap:6px}
+.lang button{border:2px solid var(--gold);background:#fff;color:var(--navy);font-weight:700;padding:4px 12px;border-radius:4px;cursor:pointer}
+.lang button.on{background:var(--gold)}
 .hero{background:linear-gradient(to left,rgba(20,38,79,.92) 0%,rgba(20,38,79,.75) 40%,rgba(20,38,79,.1) 75%),url(hero.jpg) left center/cover no-repeat #14264f;color:#fff;text-align:right;padding:140px 40px}
 .hero h1{font-size:2.6rem;max-width:520px;margin:0 0 0 auto}
 .hero p{max-width:520px;margin:18px 0 30px auto;font-size:1.15rem}
@@ -35,6 +38,7 @@ h2{color:var(--navy);font-size:2rem;margin-bottom:8px;text-align:center}
 .contact{text-align:center}
 .contact p{font-size:1.15rem;margin:8px 0}
 .contact a{color:var(--navy);font-weight:600}
+.contact a.btn{color:var(--navy)}
 footer{background:var(--navy);color:#fff;text-align:center;padding:24px 20px;font-size:.9rem}
 @media(max-width:600px){.hero h1{font-size:1.8rem}nav ul{gap:12px;font-size:.9rem}}
 </style>
@@ -42,51 +46,72 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:24px 20px;fon
 <body>
 <header><nav>
 <a href="#top"><img src="0B3E59C6-EEFA-46B8-8883-ED843C721DE5.jpeg" alt="Kemet Constructii SRL logo"></a>
-<ul><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul>
+<li><a href="#services" data-ro="Servicii">Services</a></li>
+<li><a href="#projects" data-ro="Proiecte">Projects</a></li>
+<li><a href="#about" data-ro="Despre noi">About</a></li>
+<li><a href="#contact" data-ro="Contact">Contact</a></li>
+<li class="lang"><button id="b-ro" onclick="setLang('ro')">RO</button><button id="b-en" onclick="setLang('en')">EN</button></li>
+</ul>
 </nav></header>
 
 <div class="hero" id="top">
-<h1>Built Right. Finished to Perfection.</h1>
-<p>From reinforced concrete transformer rooms to complete villa and apartment finishing, Kemet Constructii delivers one trusted team for every stage of your project, with quality materials, strict safety standards and on-time delivery across Bucharest.</p>
-<a class="btn" href="#contact">Get a Quote</a><a class="btn alt" href="#projects">See Our Work</a>
+<h1 data-ro="Construit corect. Finisat la perfecție.">Built Right. Finished to Perfection.</h1>
+<p data-ro="De la camere de transformatoare din beton armat până la finisaje complete pentru vile și apartamente, Kemet Constructii oferă o echipă de încredere pentru fiecare etapă a proiectului, cu materiale de calitate, standarde stricte de siguranță și livrare la termen în București.">From reinforced concrete transformer rooms to complete villa and apartment finishing, Kemet Constructii delivers one trusted team for every stage of your project, with quality materials, strict safety standards and on-time delivery across Bucharest.</p>
+<a class="btn" href="#contact" data-ro="Cere o ofertă">Get a Quote</a><a class="btn alt" href="#projects" data-ro="Vezi lucrările noastre">See Our Work</a>
 </div>
 
 <section id="services"><div class="wrap">
-<h2>Our Services</h2><div class="bar"></div>
+<h2 data-ro="Serviciile noastre">Our Services</h2><div class="bar"></div>
 <div class="cards">
-<div class="card"><h3>Transformer Concrete Rooms</h3><p>Reinforced concrete rooms and prefabricated units for electrical transformers, built to specification.</p></div>
-<div class="card"><h3>Painting</h3><p>Clean, durable interior and exterior painting for homes and commercial spaces.</p></div>
-<div class="card"><h3>Ceramic & Tiling</h3><p>Precise floor and wall tiling with a quality finish.</p></div>
-<div class="card"><h3>Gypsum Board</h3><p>Partitions, ceilings and decorative gypsum board works.</p></div>
-<div class="card"><h3>Villas & Apartments</h3><p>Complete turnkey finishing for residential projects of any size.</p></div>
+<div class="card"><h3 data-ro="Camere de beton pentru transformatoare">Transformer Concrete Rooms</h3><p data-ro="Camere din beton armat și unități prefabricate pentru transformatoare electrice, realizate conform specificațiilor.">Reinforced concrete rooms and prefabricated units for electrical transformers, built to specification.</p></div>
+<div class="card"><h3 data-ro="Zugrăveli și vopsitorie">Painting</h3><p data-ro="Vopsitorie interioară și exterioară curată și durabilă pentru locuințe și spații comerciale.">Clean, durable interior and exterior painting for homes and commercial spaces.</p></div>
+<div class="card"><h3 data-ro="Gresie și faianță">Ceramic & Tiling</h3><p data-ro="Montaj precis de gresie și faianță, cu finisaj de calitate.">Precise floor and wall tiling with a quality finish.</p></div>
+<div class="card"><h3 data-ro="Gips-carton">Gypsum Board</h3><p data-ro="Pereți despărțitori, tavane și lucrări decorative din gips-carton.">Partitions, ceilings and decorative gypsum board works.</p></div>
+<div class="card"><h3 data-ro="Vile și apartamente">Villas & Apartments</h3><p data-ro="Finisaje complete la cheie pentru proiecte rezidențiale de orice dimensiune.">Complete turnkey finishing for residential projects of any size.</p></div>
 </div></div></section>
 
 <section id="projects" class="grey"><div class="wrap">
-<h2>Our Projects</h2><div class="bar"></div>
+<h2 data-ro="Proiectele noastre">Our Projects</h2><div class="bar"></div>
 <div class="gallery">
-
-
-
-
-
-
-
+<!-- ضيف هنا سطور الصور بتاعتك، زي: <img src="IMG_1290.jpeg" alt="Project"> -->
 </div></div></section>
 
 <section id="about" class="about"><div class="wrap">
-<h2>About Us</h2><div class="bar"></div>
-<p>Kemet Constructii SRL is a Bucharest construction company founded in 2025. We build concrete rooms for electrical transformers and deliver complete finishing works for villas and apartments.</p>
-<p>Our team focuses on quality materials, clean execution and on-time delivery, from the first pour of concrete to the last coat of paint.</p>
+<h2 data-ro="Despre noi">About Us</h2><div class="bar"></div>
+<p data-ro="Kemet Constructii SRL este o companie de construcții din București, fondată în 2025. Realizăm camere de beton pentru transformatoare electrice și lucrări complete de finisaj pentru vile și apartamente.">Kemet Constructii SRL is a Bucharest construction company founded in 2025. We build concrete rooms for electrical transformers and deliver complete finishing works for villas and apartments.</p>
+<p data-ro="Echipa noastră se concentrează pe materiale de calitate, execuție curată și livrare la termen, de la prima turnare de beton până la ultimul strat de vopsea.">Our team focuses on quality materials, clean execution and on-time delivery, from the first pour of concrete to the last coat of paint.</p>
 </div></section>
 
 <section id="contact" class="grey contact"><div class="wrap">
-<h2>Contact Us</h2><div class="bar"></div>
-<p>Bucharest, Romania</p>
-<p>Email: <a href="mailto:info@kemetconstructii.com">info@kemetconstructii.com</a></p>
-<p>Phone: <a href="tel:+40774573092">+40 774 573 092</a></p>
-<p><a class="btn" href="https://wa.me/40774573092">Chat on WhatsApp</a></p>
+<h2 data-ro="Contactați-ne">Contact Us</h2><div class="bar"></div>
+<p data-ro="București, România">Bucharest, Romania</p>
+<p><span>Email:</span> <a href="mailto:info@kemetconstructii.com">info@kemetconstructii.com</a></p>
+<p><span data-ro="Telefon:">Phone:</span> <a href="tel:+40774573092">+40 774 573 092</a></p>
+<p><a class="btn" href="https://wa.me/40774573092" data-ro="Scrie-ne pe WhatsApp">Chat on WhatsApp</a></p>
 </div></section>
 
-<footer>&copy; 2026 Kemet Constructii SRL. All rights reserved.</footer>
+<footer data-ro="© 2026 Kemet Constructii SRL. Toate drepturile rezervate.">&copy; 2026 Kemet Constructii SRL. All rights reserved.</footer>
+
+<script>
+var roTitle='Kemet Constructii SRL | Construcții și finisaje, București';
+var roDesc='Kemet Constructii SRL: camere de beton pentru transformatoare electrice și lucrări complete de finisaj pentru vile și apartamente în București, România.';
+var enTitle=document.title;
+var metaD=document.querySelector('meta[name=description]');
+var enDesc=metaD.getAttribute('content');
+document.querySelectorAll('[data-ro]').forEach(function(el){el.setAttribute('data-en',el.innerHTML)});
+function setLang(l){
+  document.querySelectorAll('[data-ro]').forEach(function(el){el.innerHTML=el.getAttribute(l==='ro'?'data-ro':'data-en')});
+  document.documentElement.lang=l;
+  document.title=(l==='ro'?roTitle:enTitle);
+  metaD.setAttribute('content',l==='ro'?roDesc:enDesc);
+  document.getElementById('b-ro').className=(l==='ro'?'on':'');
+  document.getElementById('b-en').className=(l==='en'?'on':'');
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+var saved='en';
+try{saved=localStorage.getItem('lang')||'en'}catch(e){}
+setLang(saved);
+</script>
 </body>
 </html>
